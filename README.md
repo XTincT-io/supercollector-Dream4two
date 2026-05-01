@@ -1,2 +1,3 @@
 # supercollector-Dream4two
-html page build on supercollector.xyz, for my single "Dream 4 two"
+
+HTML page built for the music single "Dream4Two", published at https://release.supercollector.xyz/dream-for-two-xtinct

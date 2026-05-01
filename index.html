@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream4Two - Music Single</title>
+    <style>
+/* Supercollector styles version 2 */
+:root {
+    --background-color: #d7e1eb;
+    --text-color: D10000;
+    --track-background-color: d7e1eb;
+    --artwork-size: 185px;
+    --border-width: 3px;
+    --border-color: black;
+    --cell-padding: 12px;
+    --font-family: arial, sans-serif;
+    --font-size: 16px;
+    --collect-btn-background-color: #D10000;
+    --collect-btn-text-color: white;
+    --collector-btn-background-color: #58FCC8;
+    --collector-btn-text-color: white;
+}
+
+body {
+    background: var(--background-color);
+    color: var(--text-color);
+    background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 40, 80, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(64, 137, 184, 0.2) 0%, transparent 40%),
+                linear-gradient(to bottom, #d7e1eb, #B4C6D9);
+        }
+
+.release {
+    margin: 50px 10px;
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: 1;
+}
+
+.release-wrapper {
+    border-left-width: var(--border-width);
+    border-top-width: var(--border-width);
+    border-right-width: var(--border-width);
+    border-color: var(--border-color);
+    max-width: 768px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.release-header {
+    display: flex;
+    background: var(--track-background-color);
+    border-bottom-width: var(--border-width);
+    border-color: var(--border-color);
+}
+
+.social-links {
+    position: absolute;
+    right: 0;
+    top: 0;
+    display: none;
+    gap: 10px;
+    margin: var(--cell-padding);
+}
+
+.social-link {
+    width: 1.5em;
+}
+
+.social-link:hover {
+    opacity: 0.8;
+}
+
+.release-artwork {
+    width: var(--artwork-size);
+    height: var(--artwork-size);
+    object-fit: cover;
+}
+
+.release-info {
+    border-left-width: var(--border-width);
+    border-color: var(--border-color);
+    padding: var(--cell-padding);
+    font-size: 1.3em;
+    font-weight: 900;
+    width: 100%;
+}
+
+.artist-name:hover {
+    opacity: 0.8;
+}
+
+.release-date-and-label {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.release-date {
+    display: flex;
+    gap: 10px;
+    font-size: 1em;
+    font-weight: 600;
+}
+
+.release-year {
+    display: block;
+}
+
+.release-month {
+    display: none;
+}
+
+.release-day {
+    display: none;
+}
+
+.release-record-label {
+    font-size: 1em;
+    font-weight: 600;
+    display: none;
+}
+
+.release-explicit {
+    display: inline-block;
+    margin-left: 0.25em;
+    width: 0.6em;
+    margin-bottom: -0.125em;
+}
+
+.release-play-btn {
+    background: transparent;
+    margin-right: 5px;
+    vertical-align: middle;
+    width: 1.2em;
+}
+
+.release-play-btn:hover {
+    opacity: 0.8;
+}
+
+.release-num-tracks {
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 20px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.release-collect {
+    margin-top: 4px;
+}
+
+.release-collect-btn {
+    background-color: var(--collect-btn-background-color);
+    color: var(--collect-btn-text-color);
+    display: block;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 700;
+}
+
+.release-collect-btn:hover {
+    opacity: 0.8;
+}
+
+.release-description {
+    border-bottom-width: var(--border-width);
+    border-color: var(--border-color);
+    background: var(--track-background-color);
+    padding: 12px 16px;
+    font-size: 1em;
+    max-height: 12em;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+.track {
+    display: flex;
+    border-bottom-width: var(--border-width);
+    border-color: var(--border-color);
+    height: calc(var(--artwork-size) + var(--border-width));
+    background: var(--track-background-color);
+}
+
+.track.active::after {
+    content:'';
+    position:absolute;
+    top:-2%;
+    left:-2%;
+    width:104%;
+    height:104%;
+    box-shadow: 0px 0px 0px 9999px rgba(0,0,0,0.25);
+    pointer-events: none;
+}
+
+.track-artwork {
+    width: var(--artwork-size);
+    height: var(--artwork-size);
+    object-fit: cover;
+}
+
+.track-info {
+    border-left-width: var(--border-width);
+    border-color: var(--border-color);
+    padding: var(--cell-padding);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 1;
+    width: 100%;
+}
+
+.track-header {
+    display: flex;
+    align-items: flex-start;
+    column-gap: 3px;
+    font-size: 1.2em;
+    font-weight: 900;
+}
+
+.track-play-btn {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+}
+
+.track-name {
+    text-align: left;
+}
+
+.track-play-icon {
+    width: 0.9em;
+    flex-shrink: 0;
+}
+
+.track-play-btn:hover {
+    opacity: 0.8;
+}
+
+.track-explicit {
+    display: inline-block;
+    margin-left: 0.25em;
+    width: 1em;
+    margin-bottom: -0.125em;
+}
+
+.track-featured-artists {
+    display: none;
+    margin-top: 5px;
+    font-size: 0.8em;
+    font-style: italic;
+}
+
+.track-credits {
+    display: none;
+    margin-top: 5px;
+    font-size: 0.8em;
+    font-style: italic;
+}
+
+.track-collect-btn {
+    background-color: var(--collect-btn-background-color);
+    color: var(--collect-btn-text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-top: 5px;
+    margin-right: auto;
+    font-size: 1em;
+    font-weight: 700;
+}
+
+.track-collect-btn:hover {
+    opacity: 0.8;
+}
+
+.track-price-crypto {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--collect-btn-background-color);
+    margin-top: 3px;
+}
+
+.track-collectors {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+}
+
+.track-collectors-heading {
+    color: var(--collect-btn-background-color);
+    font-family: 'Courier Prime', monospace;
+    font-weight: 700;
+    font-size: 0.8em;
+    margin-top: 10px;
+}
+
+.track-collectors-list {
+    overflow: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.track-collector {
+    background-color: var(--collector-btn-background-color);
+    color: var(--collector-btn-text-color);
+    padding: 4px 6px;
+    border-radius: 6px;
+    display: inline;
+    font-size: 0.8em;
+    font-weight: 600;
+    font-style: italic;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 10rem;
+}
+
+.track-collector:hover {
+    opacity: 0.8;
+}
+
+.track-top-collector {
+    background-color: var(--collector-btn-background-color);
+    color: var(--collector-btn-text-color);
+}
+
+.release-links {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.release-link {
+    text-decoration-line: underline;
+}
+
+.release-link:hover {
+    text-decoration-line: none;
+}
+    </style>
+</head>
+<body>
+    <!-- Content for the Dream4Two release page -->
+</body>
+</html>
